@@ -1,0 +1,6 @@
+{
+  "name": "Campus OS",
+  "description": "The Smart Digital Campus Platform - Enterprise Operating System for Higher Education",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

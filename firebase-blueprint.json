@@ -1,0 +1,32 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User account profile document in Campus OS",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase auth UID" },
+        "name": { "type": "string", "maxLength": 100, "description": "Full name" },
+        "email": { "type": "string", "format": "email", "description": "Institutional email" },
+        "role": { "type": "string", "enum": ["student", "faculty", "admin", "parent", "placement_officer", "principal", "super_admin"] },
+        "department": { "type": "string", "maxLength": 100 },
+        "branch": { "type": "string", "maxLength": 50 },
+        "year": { "type": "string", "maxLength": 50 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "collegeId": { "type": "string", "maxLength": 50 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string" },
+        "lastLogin": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "pending", "suspended"] },
+        "emailVerified": { "type": "boolean" }
+      },
+      "required": ["uid", "name", "email", "role"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles indexed by UID"
+    }
+  }
+}
